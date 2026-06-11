@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THERMOLAB Engine Studio V3 Ajustada | Máquinas térmicas experimentales</title>
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+      svg: { fontCache: 'global' },
+      startup: { typeset: false }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <style>
+    :root{
+      --bg:#071017; --bg2:#0a1722; --panel:#0f2230ee; --panel2:#132b3ceb; --line:#264b62;
+      --text:#eef8ff; --muted:#a9c2d0; --warm:#ff9b4a; --hot:#ff572e; --cold:#41c8ff;
+      --ok:#8cffb7; --warn:#ffd166; --accent:#62e3ff; --violet:#c79bff;
+      --shadow:0 18px 55px rgba(0,0,0,.42); --r:22px;
+      --mono:"SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --sans:Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:radial-gradient(circle at 15% 0%, #173448 0, transparent 36%),radial-gradient(circle at 82% 8%, #3a1b0c 0, transparent 25%),linear-gradient(140deg,var(--bg),#03070a 62%,#0b151e);color:var(--text);font-family:var(--sans);min-height:100vh;overflow-x:hidden}
+    body.presentation .topbar,body.presentation .tabs,body.presentation .leftRail{display:none} body.presentation .app{max-width:100vw;padding:14px} body.presentation .workspace{grid-template-columns:1fr 390px}.presentationBadge{display:none}body.presentation .presentationBadge{display:inline-flex}
+    .app{max-width:1600px;margin:0 auto;padding:20px}.topbar{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;margin-bottom:16px}.brand{padding:20px 22px;border:1px solid #2a536b;background:linear-gradient(135deg,rgba(16,39,54,.82),rgba(11,24,35,.66));border-radius:var(--r);box-shadow:var(--shadow);position:relative;overflow:hidden}.brand:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(98,227,255,.08),transparent);transform:translateX(-70%);animation:sweep 6s linear infinite}@keyframes sweep{to{transform:translateX(70%)}}.brand h1{margin:0;font-size:clamp(1.55rem,2.6vw,3rem);letter-spacing:.055em;text-transform:uppercase}.brand p{margin:8px 0 0;color:var(--muted);line-height:1.45}.utp{font-size:.83rem;letter-spacing:.14em;color:var(--accent);text-transform:uppercase;font-weight:800}.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}.btn{border:1px solid #34637e;background:#102638;color:var(--text);padding:11px 14px;border-radius:14px;font-weight:800;cursor:pointer;transition:.2s;box-shadow:0 8px 20px rgba(0,0,0,.22)}.btn:hover{transform:translateY(-1px);border-color:var(--accent)}.btn.primary{background:linear-gradient(135deg,#12728e,#183455);border-color:#6be6ff}.btn.hot{background:linear-gradient(135deg,#934014,#46200c);border-color:#ffb06b}.tabs{display:flex;gap:10px;overflow:auto;padding:6px 2px 14px}.tab{white-space:nowrap;border:1px solid #31556a;background:#0c1d2a;color:#c6dce8;border-radius:999px;padding:11px 16px;font-weight:900;cursor:pointer}.tab.active{background:linear-gradient(135deg,#0d5973,#263a5e);color:white;border-color:#80eaff}.heroGrid{display:grid;grid-template-columns:340px 1fr 370px;gap:16px;align-items:stretch}.workspace{display:grid;grid-template-columns:320px minmax(520px,1fr) 380px;gap:16px;align-items:start}.card{border:1px solid #2b5369;background:linear-gradient(180deg,rgba(17,39,54,.92),rgba(8,19,28,.9));border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}.cardHeader{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #24485c;background:rgba(255,255,255,.025)}.cardHeader h2,.cardHeader h3{margin:0;font-size:1rem;letter-spacing:.04em;text-transform:uppercase}.cardBody{padding:16px}.photo{width:100%;height:230px;object-fit:cover;border-radius:18px;border:1px solid #365b6c;display:block}.photoLabel{margin-top:10px;color:var(--muted);font-size:.92rem}.kpiGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.kpi{padding:12px;border:1px solid #2e5265;border-radius:16px;background:#0b1b27}.kpi b{display:block;font-size:1.25rem;color:#fff}.kpi span{display:block;color:var(--muted);font-size:.82rem;margin-top:3px}.mainStage{min-height:720px;display:grid;grid-template-rows:auto 1fr;gap:14px}.canvasWrap{position:relative;padding:12px}.canvasShell{position:relative;border:1px solid #315970;border-radius:22px;background:radial-gradient(circle at 50% 45%,#163347,#08131c 70%);overflow:hidden}.canvasShell canvas{width:100%;height:480px;display:block}.stageOverlay{position:absolute;left:18px;top:18px;display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid #38647d;background:#0b1f2dcc;border-radius:999px;padding:7px 10px;color:#cde9f5;font-size:.78rem;font-weight:800}.chip.hotText{color:#ffd0a7;border-color:#8d5432}.chip.coldText{color:#b7edff;border-color:#307096}.equationBox{border:1px solid #345b70;border-radius:18px;padding:14px;background:#071821;margin-bottom:12px;overflow:hidden}.equationBox h4{margin:0 0 10px;color:var(--accent)}.equationBox .mjx-svg-href{fill:white}.note{font-size:.93rem;color:var(--muted);line-height:1.55}.control{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.07)}.control:last-child{border-bottom:0}.control label{display:flex;justify-content:space-between;gap:10px;font-weight:800;font-size:.91rem;color:#dceef6}.control output{color:var(--accent);font-family:var(--mono)}input[type=range]{width:100%;accent-color:#65e6ff;margin-top:10px}.section{display:none}.section.active{display:block}.graphGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.graphCanvas{height:280px}.bars{display:grid;gap:10px}.barRow{display:grid;grid-template-columns:86px 1fr 62px;gap:10px;align-items:center;color:var(--muted);font-size:.85rem}.bar{height:18px;border-radius:999px;background:#07131b;border:1px solid #27495c;overflow:hidden}.bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--cold),var(--accent),var(--warm));width:30%}.compareTable{width:100%;border-collapse:separate;border-spacing:0 8px}.compareTable td,.compareTable th{padding:10px;border-top:1px solid #2b5065;border-bottom:1px solid #2b5065;background:#0a1a26}.compareTable td:first-child,.compareTable th:first-child{border-left:1px solid #2b5065;border-radius:12px 0 0 12px;color:var(--accent);font-weight:900}.compareTable td:last-child,.compareTable th:last-child{border-right:1px solid #2b5065;border-radius:0 12px 12px 0}.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid #345e73;background:#0b1e2b;border-radius:999px;padding:6px 9px;font-size:.8rem;color:var(--muted)}.footer{margin-top:16px;color:#8eaabd;font-size:.82rem;text-align:center}.warning{border-left:4px solid var(--warn);padding:12px 14px;background:rgba(255,209,102,.08);border-radius:14px;color:#ffe9ad}.moduleTitle{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.moduleTitle h2{font-size:1.2rem;margin:0}.divider{height:1px;background:#24485d;margin:14px 0}.miniList{padding-left:19px;color:var(--muted);line-height:1.5}.miniList li{margin:7px 0}.readable p{line-height:1.58;color:#c6d8e2}.readable strong{color:white}.imgGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.smallCanvas{height:210px}.callout{padding:14px;border:1px solid #465d77;background:linear-gradient(135deg,rgba(199,155,255,.12),rgba(98,227,255,.05));border-radius:18px;margin-top:12px}.latex{font-size:1.02rem}.presentationBadge{color:var(--ok)}
+
+    .energyShell{min-height:500px;background:radial-gradient(circle at 18% 22%,rgba(255,155,74,.10),transparent 30%),radial-gradient(circle at 76% 55%,rgba(65,200,255,.10),transparent 34%),linear-gradient(180deg,#071821,#061018 72%)}
+    .mathOverlay{position:absolute;right:18px;top:18px;z-index:3;border:1px solid #3d6f88;border-radius:18px;background:linear-gradient(135deg,rgba(7,22,32,.92),rgba(13,36,51,.82));box-shadow:0 16px 42px rgba(0,0,0,.32);backdrop-filter:blur(8px)}
+    .energyMath{width:min(315px,35%);padding:8px 12px;color:#f3fbff}
+    .energyMath .latex{font-size:.80rem;margin:0}
+    .energyCard .canvasShell canvas{height:500px}
+    @media (max-width:1200px){.heroGrid,.workspace{grid-template-columns:1fr}.canvasShell canvas{height:430px}.graphGrid{grid-template-columns:1fr}.photo{height:260px}} @media(max-width:650px){.app{padding:10px}.topbar{grid-template-columns:1fr}.actions{justify-content:flex-start}.kpiGrid,.imgGrid{grid-template-columns:1fr}.canvasShell canvas{height:360px}.barRow{grid-template-columns:70px 1fr 54px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="utp">Universidad Tecnológica de Pereira · Física y Recursos Educativos Digitales</div>
+      <h1>THERMOLAB ENGINE STUDIO</h1>
+      <p>Laboratorio interactivo avanzado para estudiar motores térmicos experimentales: motor de vapor artesanal y motor de aire caliente tipo Stirling.</p>
+    </div>
+    <div class="actions"><button class="btn primary" id="runBtn">▶ Ejecutar</button><button class="btn" id="pauseBtn">⏸ Pausa</button><button class="btn" id="resetBtn">↺ Reiniciar</button><button class="btn hot" id="presentBtn">Modo presentación</button></div>
+  </header>
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-section="overview">Vista general</button>
+    <button class="tab" data-section="steam">Motor de vapor</button>
+    <button class="tab" data-section="stirling">Motor Stirling</button>
+    <button class="tab" data-section="pv">Ciclos P–V</button>
+    <button class="tab" data-section="energy">Balance energético</button>
+    <button class="tab" data-section="theory">Teoría</button>
+  </nav>
+
+  <section id="overview" class="section active">
+    <div class="heroGrid">
+      <div class="card"><div class="cardHeader"><h2>Motor de vapor real</h2><span class="pill">montaje propio</span></div><div class="cardBody"><img class="photo" src="WhatsApp Image 2026-06-11 at 9.36.52 AM(1).jpeg" alt="Motor de vapor construido"><div class="photoLabel">Sistema con lata como caldera, jeringa-pistón, biela y volante tipo disco. La animación digital replica esta arquitectura física.</div></div></div>
+      <div class="card"><div class="cardHeader"><h2>Laboratorio digital sincronizado</h2><span class="pill presentationBadge">presentación</span></div><div class="cardBody readable"><div class="canvasShell"><canvas id="overviewCanvas" height="430"></canvas></div><div class="callout"><strong>Idea central:</strong> cada motor se representa como un mecanismo físico-computacional: la fuente térmica modifica presión, volumen, trabajo, pérdidas y eficiencia; las gráficas P–V se actualizan con un punto móvil que recorre el ciclo.</div></div></div>
+      <div class="card"><div class="cardHeader"><h2>Motor Stirling real</h2><span class="pill">aire caliente</span></div><div class="cardBody"><img class="photo" src="WhatsApp Image 2026-06-11 at 9.36.48 AM(1).jpeg" alt="Motor Stirling construido"><div class="photoLabel">Sistema de aire caliente con tubo, zona caliente, zona fría y desplazamiento cíclico del gas. Se modela como ciclo cerrado con expansión y compresión.</div></div></div>
+    </div>
+  </section>
+
+  <section id="steam" class="section">
+    <div class="workspace">
+      <aside class="card"><div class="cardHeader"><h3>Modelo físico</h3></div><div class="cardBody readable"><div class="equationBox latex">\[Q_s=m c_p(T_b-T_i)\]</div><div class="equationBox latex">\[Q_L=m_v h_{fg}\]</div><div class="equationBox latex">\[P=\frac{nRT}{V}\qquad W_b=\int_{V_1}^{V_2}P\,dV\]</div><p>El motor de vapor se interpreta como una máquina experimental con calentamiento, generación de vapor, aumento de presión y trabajo de frontera móvil.</p><div class="warning">Modelo educativo semicuantitativo: no usa tablas reales de vapor; busca coherencia didáctica entre calor, presión, volumen y movimiento.</div></div></aside>
+      <main class="card mainStage"><div class="cardHeader"><div class="moduleTitle"><h2>Motor de vapor interactivo</h2><span class="pill">lata · jeringa · biela · volante</span></div></div><div class="canvasWrap"><div class="canvasShell"><canvas id="steamCanvas" height="520"></canvas><div class="stageOverlay"><span class="chip hotText" id="steamPhase">calentamiento</span><span class="chip" id="steamPressureChip">P = —</span><span class="chip" id="steamWorkChip">W = —</span></div></div></div></main>
+      <aside class="card"><div class="cardHeader"><h3>Controles y resultados</h3></div><div class="cardBody"><div id="steamControls"></div><div class="divider"></div><div class="kpiGrid" id="steamKpis"></div><div class="divider"></div><div class="note" id="steamInterpretation"></div></div></aside>
+    </div>
+  </section>
+
+  <section id="stirling" class="section">
+    <div class="workspace">
+      <aside class="card"><div class="cardHeader"><h3>Modelo físico</h3></div><div class="cardBody readable"><div class="equationBox latex">\[PV=nRT\]</div><div class="equationBox latex">\[\eta_{Carnot}=1-\frac{T_C}{T_H}\]</div><div class="equationBox latex">\[\eta_{real}=\eta_{Carnot}(1-f_q)(1-f_m)\]</div><p>El Stirling se representa como un sistema cerrado idealizado donde el gas alterna entre zona caliente y fría, produciendo expansión y compresión cíclica.</p></div></aside>
+      <main class="card mainStage"><div class="cardHeader"><div class="moduleTitle"><h2>Motor Stirling interactivo</h2><span class="pill">ciclo cerrado · regeneración conceptual</span></div></div><div class="canvasWrap"><div class="canvasShell"><canvas id="stirlingCanvas" height="520"></canvas><div class="stageOverlay"><span class="chip hotText" id="stirlingPhase">expansión</span><span class="chip" id="stirlingPressureChip">P = —</span><span class="chip" id="stirlingEffChip">η = —</span></div></div></div></main>
+      <aside class="card"><div class="cardHeader"><h3>Controles y resultados</h3></div><div class="cardBody"><div id="stirlingControls"></div><div class="divider"></div><div class="kpiGrid" id="stirlingKpis"></div><div class="divider"></div><div class="note" id="stirlingInterpretation"></div></div></aside>
+    </div>
+  </section>
+
+  <section id="pv" class="section">
+    <div class="workspace">
+      <aside class="card"><div class="cardHeader"><h3>Interpretación P–V</h3></div><div class="cardBody readable"><p>El área bajo una trayectoria P–V representa trabajo de frontera. En un ciclo cerrado, el área encerrada representa el trabajo neto producido por ciclo.</p><div class="equationBox latex">\[W_b=\int P\,dV\]</div><div class="equationBox latex">\[W_{neto}=\oint P\,dV\]</div><p>Las gráficas no son decorativas: el punto móvil está sincronizado con el pistón y el estado termodinámico.</p></div></aside>
+      <main class="card"><div class="cardHeader"><h2>Ciclos P–V dinámicos</h2></div><div class="cardBody graphGrid"><div class="canvasShell"><canvas id="pvSteamCanvas" class="graphCanvas" height="310"></canvas></div><div class="canvasShell"><canvas id="pvStirlingCanvas" class="graphCanvas" height="310"></canvas></div><div class="canvasShell"><canvas id="timePressureCanvas" class="graphCanvas" height="310"></canvas></div><div class="canvasShell"><canvas id="timeVolumeCanvas" class="graphCanvas" height="310"></canvas></div></div></main>
+      <aside class="card"><div class="cardHeader"><h3>Lectura didáctica</h3></div><div class="cardBody"><ul class="miniList"><li>Si aumenta \(T_H\), se eleva la presión promedio y crece el área del ciclo.</li><li>Si aumentan pérdidas y fricción, el trabajo útil disminuye aunque el ciclo ideal se conserve.</li><li>En el vapor aparece una etapa dominante de generación de presión; en el Stirling domina la alternancia expansión-compresión.</li></ul></div></aside>
+    </div>
+  </section>
+
+  <section id="energy" class="section">
+    <div class="workspace">
+      <aside class="card"><div class="cardHeader"><h3>Primera Ley</h3></div><div class="cardBody readable"><div class="equationBox latex">\[E_{entrada}-E_{salida}=\Delta E_{sistema}\]</div><div class="equationBox latex">\[Q_H=W+Q_L+E_{pérdidas}\]</div><p>El panel muestra la distribución de energía en trabajo útil, calor rechazado, pérdidas térmicas y pérdidas mecánicas.</p></div></aside>
+      <main class="card energyCard"><div class="cardHeader"><h2>Balance energético visual</h2><span class="pill">Sankey termodinámico</span></div><div class="cardBody"><div class="canvasShell energyShell"><canvas id="energyCanvas" height="500"></canvas><div class="mathOverlay energyMath"><div class="latex">\[Q_H = W_{\mathrm{útil}} + Q_L + Q_{\mathrm{pérdidas}}\]</div><div class="latex">\[\eta = \frac{W_{\mathrm{útil}}}{Q_H}\qquad \eta_{Carnot}=1-\frac{T_C}{T_H}\]</div></div></div></div></main>
+      <aside class="card"><div class="cardHeader"><h3>Distribución</h3></div><div class="cardBody"><div class="bars" id="energyBars"></div><div class="divider"></div><table class="compareTable"><tr><th>Criterio</th><th>Vapor</th><th>Stirling</th></tr><tr><td>Fluido</td><td>agua/vapor</td><td>aire</td></tr><tr><td>Cambio de fase</td><td>sí</td><td>no</td></tr><tr><td>Tipo</td><td>semiabierto</td><td>cerrado idealizado</td></tr><tr><td>Pérdidas</td><td>fugas, condensación, fricción</td><td>fricción, transferencia imperfecta</td></tr></table></div></aside>
+    </div>
+  </section>
+
+  <section id="theory" class="section">
+    <div class="workspace">
+      <aside class="card"><div class="cardHeader"><h3>Mapa conceptual</h3></div><div class="cardBody"><ul class="miniList"><li>Conservación de la energía.</li><li>Calor como transferencia por diferencia de temperatura.</li><li>Trabajo como transferencia asociada a fuerza y desplazamiento.</li><li>Trabajo de frontera móvil en cilindro-émbolo.</li><li>Área del diagrama P–V como trabajo.</li><li>Eficiencia como salida deseada sobre entrada requerida.</li></ul></div></aside>
+      <main class="card"><div class="cardHeader"><h2>Fundamento teórico integrado</h2></div><div class="cardBody readable"><p><strong>Primera Ley.</strong> La energía no se crea ni se destruye; en una máquina térmica se rastrea cómo el calor suministrado se transforma parcialmente en trabajo, mientras otra parte se rechaza o se pierde.</p><div class="equationBox latex">\[E_{entrada}-E_{salida}=\Delta E_{sistema}\]</div><p><strong>Trabajo de frontera.</strong> Cuando el gas desplaza un pistón, el trabajo diferencial se expresa como:</p><div class="equationBox latex">\[dW_b=P\,dV\qquad W_b=\int_{V_1}^{V_2}P\,dV\]</div><p><strong>Ciclo térmico.</strong> Si el sistema vuelve a su estado inicial, el cambio neto de energía es cero y el trabajo neto se relaciona con el calor neto.</p><div class="equationBox latex">\[W_{neto,salida}=Q_{neto,entrada}\]</div><p><strong>Eficiencia.</strong> Se interpreta como la fracción del calor recibido que logra convertirse en trabajo útil.</p><div class="equationBox latex">\[\eta=\frac{W_{útil}}{Q_H}\]</div></div></main>
+      <aside class="card"><div class="cardHeader"><h3>Preguntas guía</h3></div><div class="cardBody"><ol class="miniList"><li>¿Por qué el trabajo depende de la trayectoria P–V?</li><li>¿Qué pérdidas dominan en cada motor construido?</li><li>¿Qué cambia cuando aumenta la temperatura de la fuente caliente?</li><li>¿Por qué el Stirling no requiere cambio de fase?</li><li>¿Qué significa físicamente el área encerrada del ciclo?</li></ol></div></aside>
+    </div>
+  </section>
+  <div class="footer">Modelo educativo semicuantitativo para exposición académica. Prof. Juan David Ramírez Marín · THERMOLAB Engine Studio V3 Ajustada.</div>
+</div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const state={running:true,t:0,active:'overview',steam:{m:0.025,Ti:25,TH:185,V:0.00055,loss:0.36,friction:0.18,speed:1.15},stirling:{TH:520,TC:300,n:0.012,Vmin:0.00020,Vmax:0.00082,loss:0.28,friction:0.14,speed:1.0}};
+const constants={R:8.314,cpWater:4180,hfg:2257000,atm:101325};
+function fmt(v,u='',d=1){if(!isFinite(v))return '—'; if(Math.abs(v)>=1000)return v.toLocaleString('es-CO',{maximumFractionDigits:0})+' '+u; return v.toFixed(d)+' '+u}
+function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
+function resizeCanvas(c){const r=c.getBoundingClientRect(); const scale=window.devicePixelRatio||1; if(c.width!==Math.floor(r.width*scale)||c.height!==Math.floor(r.height*scale)){c.width=Math.floor(r.width*scale); c.height=Math.floor(r.height*scale)} const ctx=c.getContext('2d'); ctx.setTransform(scale,0,0,scale,0,0); return {ctx,w:r.width,h:r.height}}
+function steamModel(){const s=state.steam; const theta=state.t*s.speed; const phase=(Math.sin(theta)+1)/2; const heatRate=(s.TH-s.Ti)*42*(1-s.loss*.42); const heatInput=Math.max(0,heatRate*(1+0.18*Math.sin(theta))); const sensible=s.m*constants.cpWater*Math.max(0,Math.min(100-s.Ti,s.TH-s.Ti)); const vaporFrac=clamp((s.TH-100)/105,0,1)*(0.62+0.38*phase); const mv=s.m*0.08*vaporFrac; const n=mv/0.018; const tempK=s.TH+273.15; const piston=0.15+0.85*phase; const dynamicV=s.V*(0.70+0.55*piston); const P=clamp(n*constants.R*tempK/dynamicV+constants.atm*(1-vaporFrac),constants.atm,620000); const idealEff=clamp(0.06+0.17*vaporFrac*(s.TH/220),0,0.22); const eff=idealEff*(1-s.loss)*(1-s.friction); const W=heatInput*eff; const Ql=heatInput-W; return {theta,phase,heatInput,sensible,latent:mv*constants.hfg,P,V:dynamicV,W,eff,Ql,vaporFrac,piston,phaseName:vaporFrac<.15?'calentamiento':vaporFrac<.55?'ebullición':'expansión de vapor'} }
+function stirlingModel(){const s=state.stirling; const th=state.t*s.speed; const p=(Math.sin(th)+1)/2; const V=s.Vmin+(s.Vmax-s.Vmin)*p; const hotWeight=(Math.cos(th-Math.PI/3)+1)/2; const T=s.TC+(s.TH-s.TC)*hotWeight; const P=s.n*constants.R*T/V; const carnot=1-s.TC/s.TH; const real=carnot*(1-s.loss)*(1-s.friction); const W=s.n*constants.R*(s.TH-s.TC)*Math.log(s.Vmax/s.Vmin)*(1-s.loss)*(1-s.friction); const power=W*s.speed*1.6; const phaseName=p>.55?'expansión':'compresión'; return {theta:th,phase:p,V,T,P,carnot,real,W,power,hotWeight,phaseName} }
+function slider(parent,key,obj,label,min,max,step,unit){const wrap=document.createElement('div');wrap.className='control';wrap.innerHTML=`<label><span>${label}</span><output></output></label><input type="range" min="${min}" max="${max}" step="${step}" value="${obj[key]}">`; const input=wrap.querySelector('input'), out=wrap.querySelector('output'); const update=()=>{obj[key]=parseFloat(input.value); out.textContent=input.value+' '+unit}; input.addEventListener('input',update); update(); parent.appendChild(wrap)}
+function buildControls(){const sc=$('#steamControls'); sc.innerHTML=''; slider(sc,'m',state.steam,'Masa de agua',0.01,0.06,0.001,'kg'); slider(sc,'Ti',state.steam,'Temperatura inicial',10,80,1,'°C'); slider(sc,'TH',state.steam,'Fuente caliente',110,260,1,'°C'); slider(sc,'V',state.steam,'Volumen cámara',0.00025,0.0011,0.00001,'m³'); slider(sc,'loss',state.steam,'Pérdidas térmicas',0,0.75,0.01,''); slider(sc,'friction',state.steam,'Fricción mecánica',0,0.65,0.01,''); slider(sc,'speed',state.steam,'Velocidad visual',0.2,2.8,0.05,'x'); const tc=$('#stirlingControls'); tc.innerHTML=''; slider(tc,'TH',state.stirling,'Temperatura caliente',360,760,1,'K'); slider(tc,'TC',state.stirling,'Temperatura fría',260,390,1,'K'); slider(tc,'n',state.stirling,'Cantidad de gas',0.004,0.025,0.001,'mol'); slider(tc,'Vmin',state.stirling,'Volumen mínimo',0.00010,0.00045,0.00001,'m³'); slider(tc,'Vmax',state.stirling,'Volumen máximo',0.0005,0.0014,0.00001,'m³'); slider(tc,'loss',state.stirling,'Pérdidas térmicas',0,0.75,0.01,''); slider(tc,'friction',state.stirling,'Fricción',0,0.65,0.01,''); slider(tc,'speed',state.stirling,'Velocidad del ciclo',0.2,3.0,0.05,'x')}
+function updatePanels(){const sm=steamModel(), st=stirlingModel(); $('#steamPhase').textContent=sm.phaseName; $('#steamPressureChip').textContent='P = '+fmt(sm.P/1000,'kPa',0); $('#steamWorkChip').textContent='W = '+fmt(sm.W,'J',1); $('#steamKpis').innerHTML=`<div class=kpi><b>${fmt(sm.P/1000,'kPa',0)}</b><span>Presión estimada</span></div><div class=kpi><b>${fmt(sm.V*1e6,'cm³',0)}</b><span>Volumen instantáneo</span></div><div class=kpi><b>${fmt(sm.W,'J',2)}</b><span>Trabajo útil</span></div><div class=kpi><b>${(sm.eff*100).toFixed(1)} %</b><span>Eficiencia real</span></div>`; $('#steamInterpretation').innerHTML=`El sistema está en <b>${sm.phaseName}</b>. El aumento de temperatura de fuente incrementa la fracción de vapor y desplaza el pistón de la jeringa; las pérdidas reducen el trabajo transmitido al volante.`; $('#stirlingPhase').textContent=st.phaseName; $('#stirlingPressureChip').textContent='P = '+fmt(st.P/1000,'kPa',0); $('#stirlingEffChip').textContent='η = '+(st.real*100).toFixed(1)+' %'; $('#stirlingKpis').innerHTML=`<div class=kpi><b>${fmt(st.P/1000,'kPa',0)}</b><span>Presión instantánea</span></div><div class=kpi><b>${fmt(st.V*1e6,'cm³',0)}</b><span>Volumen</span></div><div class=kpi><b>${fmt(st.W,'J',2)}</b><span>Trabajo por ciclo</span></div><div class=kpi><b>${fmt(st.power,'W',2)}</b><span>Potencia aprox.</span></div>`; $('#stirlingInterpretation').innerHTML=`El ciclo se encuentra en <b>${st.phaseName}</b>. Al aumentar la diferencia \(T_H-T_C\), crece la eficiencia ideal; fricción y transferencia imperfecta reducen la eficiencia real.`; updateBars(sm,st); if(window.MathJax?.typesetPromise) MathJax.typesetPromise([$('#stirlingInterpretation'),$('#steamInterpretation')]).catch(()=>{}); }
+function setupCanvas(ctx,w,h){ctx.clearRect(0,0,w,h); ctx.save(); ctx.fillStyle='#07131c'; ctx.fillRect(0,0,w,h); ctx.strokeStyle='rgba(98,227,255,.10)'; ctx.lineWidth=1; for(let x=0;x<w;x+=32){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()} for(let y=0;y<h;y+=32){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()} ctx.restore()}
+function roundedRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();ctx.stroke()}
+
+function engineLabel(ctx,x,y,title,sub,color){
+  ctx.save();ctx.textAlign='left';ctx.fillStyle='rgba(6,18,27,.72)';ctx.strokeStyle=color;ctx.lineWidth=1.3;ctx.beginPath();ctx.roundRect(x,y,176,48,14);ctx.fill();ctx.stroke();ctx.fillStyle=color;ctx.font='900 12px Inter';ctx.fillText(title,x+12,y+18);ctx.fillStyle='#cfe2ec';ctx.font='12px Inter';ctx.fillText(sub,x+12,y+36);ctx.restore();
+}
+function arrow(ctx,x1,y1,x2,y2,color,label){
+  ctx.save();ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=2.3;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();const a=Math.atan2(y2-y1,x2-x1);ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-10*Math.cos(a-.45),y2-10*Math.sin(a-.45));ctx.lineTo(x2-10*Math.cos(a+.45),y2-10*Math.sin(a+.45));ctx.closePath();ctx.fill();if(label){ctx.font='900 12px Inter';ctx.fillText(label,(x1+x2)/2+6,(y1+y2)/2-8)}ctx.restore();
+}
+function drawSteam(){
+  const c=$('#steamCanvas'); if(!c)return; const {ctx,w,h}=resizeCanvas(c), m=steamModel(); setupCanvas(ctx,w,h);
+  ctx.lineCap='round';ctx.lineJoin='round';
+  // base de madera del montaje real
+  ctx.fillStyle='#6a472c';ctx.strokeStyle='#b88958';ctx.lineWidth=3;roundedRect(ctx,w*.07,h*.77,w*.84,h*.09,12);
+  ctx.fillStyle='rgba(232,181,111,.38)';ctx.fillRect(w*.11,h*.785,w*.75,h*.024);
+  ctx.fillStyle='rgba(0,0,0,.25)';ctx.fillRect(w*.09,h*.86,w*.82,h*.02);
+  // volante tipo CD a la izquierda
+  const fw=w*.22, fy=h*.49, fr=Math.min(w,h)*.145, a=m.theta;
+  const cdGrad=ctx.createRadialGradient(fw-fr*.3,fy-fr*.35,8,fw,fy,fr);
+  cdGrad.addColorStop(0,'#f4ffff'); cdGrad.addColorStop(.44,'#b5cbd1'); cdGrad.addColorStop(.70,'#eefbff'); cdGrad.addColorStop(1,'rgba(215,250,255,.72)');
+  ctx.fillStyle=cdGrad;ctx.strokeStyle='#f1ffff';ctx.lineWidth=3;ctx.beginPath();ctx.arc(fw,fy,fr,0,Math.PI*2);ctx.fill();ctx.stroke();
+  ctx.strokeStyle='rgba(50,70,80,.62)';ctx.lineWidth=5;ctx.beginPath();ctx.arc(fw,fy,fr*.54,0,Math.PI*2);ctx.stroke();
+  ctx.fillStyle='rgba(235,255,255,.9)';ctx.beginPath();ctx.arc(fw,fy,fr*.18,0,Math.PI*2);ctx.fill();
+  const crankX=fw+Math.cos(a)*fr*.58, crankY=fy+Math.sin(a)*fr*.58;
+  ctx.fillStyle='#101418';ctx.beginPath();ctx.arc(crankX,crankY,6,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle='rgba(73,90,95,.75)';ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(fw,fy);ctx.lineTo(crankX,crankY);ctx.stroke();
+  // lata/caldera a la derecha
+  const bx=w*.66, by=h*.35, bw=w*.23,bh=h*.15;
+  const grad=ctx.createLinearGradient(bx,by,bx+bw,by+bh);grad.addColorStop(0,'#32373d');grad.addColorStop(.22,'#d7dde1');grad.addColorStop(.48,'#707a80');grad.addColorStop(.67,'#161719');grad.addColorStop(1,'#f2ca4d');
+  ctx.fillStyle=grad;ctx.strokeStyle='#eefaff';ctx.lineWidth=2.4;roundedRect(ctx,bx,by,bw,bh,18);
+  ctx.strokeStyle='rgba(255,255,255,.38)';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(bx+bw*.07,by+bh/2,bh*.52,bh*.52,0,0,Math.PI*2);ctx.stroke();
+  // quemador debajo de la lata
+  ctx.fillStyle='#252525';ctx.strokeStyle='#69717a';ctx.lineWidth=3;roundedRect(ctx,bx+bw*.62,by+bh+45,bw*.34,h*.11,16);
+  for(let i=0;i<5;i++){const hot=10+13*m.vaporFrac;ctx.fillStyle=i%2?'#ffd46d':'#ff5b2e';ctx.beginPath();ctx.ellipse(bx+bw*.77+(i-2)*5,by+bh+30,hot*.34,hot,0,0,Math.PI*2);ctx.fill();}
+  // jeringa-cilindro al centro conectada a lata
+  const sx=w*.43, sy=h*.43, sw=w*.26, sh=h*.075;
+  ctx.fillStyle='rgba(225,248,255,.13)';ctx.strokeStyle='#d8f6ff';ctx.lineWidth=3;roundedRect(ctx,sx,sy,sw,sh,12);
+  ctx.fillStyle='rgba(210,244,255,.19)';ctx.fillRect(sx+sw*.04,sy+4,sw*.40,sh-8);
+  const pistonX=sx+sw*(.18+.58*m.piston);
+  ctx.fillStyle='rgba(255,255,255,.82)';ctx.fillRect(pistonX,sy-10,9,sh+20);
+  ctx.strokeStyle='#b9d8e6';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(sx+sw,sy+sh/2);ctx.bezierCurveTo(sx+sw+32,sy+sh*.45,bx-28,by+bh*.52,bx,by+bh*.52);ctx.stroke();
+  // biela del volante al pistón
+  ctx.strokeStyle='#d9edf5';ctx.lineWidth=3.4;ctx.beginPath();ctx.moveTo(crankX,crankY);ctx.lineTo(pistonX,sy+sh/2);ctx.stroke();
+  ctx.fillStyle='#101418';ctx.beginPath();ctx.arc(pistonX,sy+sh/2,5,0,Math.PI*2);ctx.fill();
+  // partículas de vapor hacia la jeringa
+  for(let i=0;i<14;i++){const p=(i/14+(state.t*.24)%1)%1;ctx.fillStyle=`rgba(126,220,255,${.16+.35*(1-p)})`;ctx.beginPath();ctx.arc(bx-25-p*120,by+bh*.58+Math.sin(p*7+i)*10,2+2*m.vaporFrac,0,Math.PI*2);ctx.fill();}
+  // flechas e indicadores limpios, sin gráfica superpuesta
+  arrow(ctx,bx+bw*.75,by+bh+40,bx+bw*.75,by+bh+8,'#ff9b4a','Q_H');
+  arrow(ctx,sx+sw*.66,sy-22,sx+sw*.84,sy-22,'#62e3ff','vapor');
+  engineLabel(ctx,w*.045,h*.09,'Ciclo P–V','ver pestaña Ciclos P–V','#ffad64');
+  engineLabel(ctx,w*.70,h*.08,'Caldera artesanal','lata + fuente térmica','#ff9b4a');
+  engineLabel(ctx,w*.34,h*.62,'Jeringa–pistón','movimiento horizontal','#62e3ff');
+  engineLabel(ctx,w*.08,h*.66,'Volante CD','inercia mecánica','#e8fbff');
+}
+function drawStirling(){
+  const c=$('#stirlingCanvas'); if(!c)return; const {ctx,w,h}=resizeCanvas(c), m=stirlingModel(); setupCanvas(ctx,w,h);
+  ctx.lineCap='round';ctx.lineJoin='round';
+  // base y estructura negra similar al montaje real
+  ctx.fillStyle='#111417';ctx.strokeStyle='#65717a';ctx.lineWidth=4;roundedRect(ctx,w*.10,h*.76,w*.80,h*.10,8);
+  ctx.fillStyle='#161b1f';ctx.strokeStyle='#55616a';roundedRect(ctx,w*.26,h*.38,w*.050,h*.38,4);roundedRect(ctx,w*.62,h*.31,w*.050,h*.45,4);
+  ctx.fillStyle='rgba(255,255,255,.06)';ctx.fillRect(w*.105,h*.775,w*.79,h*.02);
+  // tubo de ensayo horizontal en la parte superior
+  const tx=w*.18, ty=h*.29, tw=w*.63, th=h*.105;
+  ctx.fillStyle='rgba(210,240,255,.16)';ctx.strokeStyle='#d7f6ff';ctx.lineWidth=3.2;roundedRect(ctx,tx,ty,tw,th,28);
+  ctx.fillStyle='rgba(255,112,45,.26)';ctx.fillRect(tx+5,ty+4,tw*.35,th-8);ctx.fillStyle='rgba(65,200,255,.18)';ctx.fillRect(tx+tw*.63,ty+4,tw*.31,th-8);
+  // bolas/regenerador en el tubo
+  const dispX=tx+tw*(.22+.47*m.hotWeight);
+  for(let i=0;i<10;i++){const xx=tx+tw*(.15+i*.07);ctx.fillStyle=i<5?'rgba(230,141,37,.82)':'rgba(65,174,226,.65)';ctx.beginPath();ctx.arc(xx,ty+th*.52,th*.22,0,Math.PI*2);ctx.fill();}
+  ctx.fillStyle='rgba(235,245,248,.84)';ctx.fillRect(dispX,ty-9,10,th+18);
+  ctx.strokeStyle='rgba(255,232,178,.8)';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(dispX+5,ty+th*.52);ctx.lineTo(w*.50,h*.56);ctx.stroke();
+  // cilindro vertical del pistón de potencia, claramente sube y baja
+  const pcx=w*.47, cylTop=h*.49, cylW=w*.082, cylH=h*.27;
+  ctx.fillStyle='rgba(214,241,255,.13)';ctx.strokeStyle='#d4f5ff';ctx.lineWidth=3;roundedRect(ctx,pcx-cylW/2,cylTop,cylW,cylH,12);
+  const pistonY=cylTop+cylH*(.18+.60*(1-m.phase));
+  ctx.fillStyle='rgba(255,255,255,.82)';ctx.fillRect(pcx-cylW*.39,pistonY,cylW*.78,12);
+  ctx.strokeStyle='#eefbff';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(pcx,pistonY+6);ctx.lineTo(pcx,cylTop+cylH+40);ctx.stroke();
+  ctx.fillStyle='#eaf8ff';ctx.beginPath();ctx.arc(pcx,pistonY+6,5,0,Math.PI*2);ctx.fill();
+  // volante a la derecha y biela que transforma el movimiento vertical
+  const fw=w*.80, fy=h*.49, fr=Math.min(w,h)*.125, a=m.theta;
+  const fly=ctx.createRadialGradient(fw-fr*.3,fy-fr*.3,5,fw,fy,fr);fly.addColorStop(0,'#f4fbff');fly.addColorStop(.55,'#a7b1b7');fly.addColorStop(1,'#e2e7ea');
+  ctx.fillStyle=fly;ctx.strokeStyle='#f8fbff';ctx.lineWidth=4;ctx.beginPath();ctx.arc(fw,fy,fr,0,Math.PI*2);ctx.fill();ctx.stroke();
+  const crankX=fw+Math.cos(a)*fr*.62, crankY=fy+Math.sin(a)*fr*.62;
+  ctx.strokeStyle='rgba(42,52,58,.72)';ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(fw,fy);ctx.lineTo(crankX,crankY);ctx.stroke();
+  ctx.fillStyle='#2d3438';ctx.beginPath();ctx.arc(crankX,crankY,6,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle='#dbeef6';ctx.lineWidth=3.2;ctx.beginPath();ctx.moveTo(pcx,pistonY+6);ctx.lineTo(crankX,crankY);ctx.stroke();
+  // fuente caliente y enfriamiento
+  ctx.fillStyle='#232323';ctx.strokeStyle='#555';ctx.lineWidth=2.5;roundedRect(ctx,tx+tw*.08,h*.61,w*.09,h*.12,10);
+  for(let i=0;i<5;i++){ctx.fillStyle=i%2?'#ffd36a':'#ff572e';ctx.beginPath();ctx.ellipse(tx+tw*.125+(i-2)*5,h*.59,8,22+12*m.hotWeight,0,0,Math.PI*2);ctx.fill();}
+  ctx.strokeStyle='#52d7ff';ctx.lineWidth=3;for(let i=0;i<5;i++){ctx.beginPath();ctx.arc(tx+tw*.75+i*8,h*.55,9,0,Math.PI*2);ctx.stroke();}
+  // etiquetas profesionales, sin saturar el centro
+  engineLabel(ctx,w*.055,h*.09,'Ciclo P–V','ver pestaña Ciclos P–V','#62e3ff');
+  engineLabel(ctx,w*.17,h*.16,'Zona caliente','expansión del gas','#ff9b4a');
+  engineLabel(ctx,w*.67,h*.17,'Zona fría','contracción del gas','#41c8ff');
+  engineLabel(ctx,w*.39,h*.80,'Pistón vertical','sube y baja','#e8fbff');
+}
+function drawMiniPV(ctx,x,y,w,h,title,m,type){ctx.save();ctx.fillStyle='rgba(5,15,22,.76)';ctx.strokeStyle='#315c75';ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(x,y,w,h,14);ctx.fill();ctx.stroke(); ctx.fillStyle='#cdeefa';ctx.font='800 13px Inter';ctx.fillText('Diagrama P–V · '+title,x+14,y+22); const gx=x+42,gy=y+h-35,gw=w-62,gh=h-65; ctx.strokeStyle='#6b8797';ctx.beginPath();ctx.moveTo(gx,gy-gh);ctx.lineTo(gx,gy);ctx.lineTo(gx+gw,gy);ctx.stroke(); const pts= type==='steam'?pvSteamPoints(120):pvStirlingPoints(120); ctx.beginPath(); pts.forEach((p,i)=>{const xx=gx+p.x*gw, yy=gy-p.y*gh; i?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy)}); ctx.closePath();ctx.fillStyle=type==='steam'?'rgba(255,155,74,.18)':'rgba(98,227,255,.16)';ctx.fill();ctx.strokeStyle=type==='steam'?'#ffb066':'#62e3ff';ctx.lineWidth=2;ctx.stroke(); const idx=Math.floor(((type==='steam'?m.theta:m.theta)% (Math.PI*2))/(Math.PI*2)*pts.length)%pts.length; const p=pts[idx];ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(gx+p.x*gw,gy-p.y*gh,5,0,Math.PI*2);ctx.fill(); ctx.restore()}
+function pvSteamPoints(n){let arr=[];for(let i=0;i<n;i++){let a=i/n*Math.PI*2;let x=.5+.38*Math.cos(a)+.06*Math.cos(2*a);let y=.50+.30*Math.sin(a)+.13*Math.sin(a+0.9);arr.push({x:clamp(x,.05,.95),y:clamp(y,.06,.96)})}return arr}
+function pvStirlingPoints(n){let arr=[];for(let i=0;i<n;i++){let a=i/n*Math.PI*2;let x=.52+.36*Math.cos(a);let y=.50+.29*Math.sin(a)+.07*Math.sin(2*a);arr.push({x:clamp(x,.05,.95),y:clamp(y,.06,.96)})}return arr}
+function drawGraph(canvasId,title,pts,type,idx){const c=$(canvasId); if(!c)return; const {ctx,w,h}=resizeCanvas(c); setupCanvas(ctx,w,h); const pad=44,gx=pad,gy=h-pad,gw=w-pad-16,gh=h-pad-34;ctx.strokeStyle='#7f9aaa';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(gx,gy-gh);ctx.lineTo(gx,gy);ctx.lineTo(gx+gw,gy);ctx.stroke();ctx.fillStyle='#dff7ff';ctx.font='900 16px Inter';ctx.fillText(title,18,26);ctx.fillStyle='#89aabc';ctx.font='12px Inter';ctx.fillText('P',gx-24,gy-gh+6);ctx.fillText('V',gx+gw-4,gy+24); ctx.beginPath();pts.forEach((p,i)=>{const x=gx+p.x*gw,y=gy-p.y*gh;i?ctx.lineTo(x,y):ctx.moveTo(x,y)}); if(type==='closed')ctx.closePath();ctx.fillStyle=title.includes('Vapor')?'rgba(255,155,74,.16)':'rgba(98,227,255,.15)';if(type==='closed')ctx.fill();ctx.strokeStyle=title.includes('Vapor')?'#ffad64':'#65e7ff';ctx.lineWidth=3;ctx.stroke(); const p=pts[idx%pts.length];ctx.fillStyle='#fff';ctx.shadowBlur=18;ctx.shadowColor='#fff';ctx.beginPath();ctx.arc(gx+p.x*gw,gy-p.y*gh,7,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;}
+function drawTimeGraph(canvasId,title,kind){const c=$(canvasId); if(!c)return; const {ctx,w,h}=resizeCanvas(c); setupCanvas(ctx,w,h); const pad=42,gx=pad,gy=h-pad,gw=w-pad-14,gh=h-pad-34;ctx.strokeStyle='#7f9aaa';ctx.beginPath();ctx.moveTo(gx,gy-gh);ctx.lineTo(gx,gy);ctx.lineTo(gx+gw,gy);ctx.stroke();ctx.fillStyle='#dff7ff';ctx.font='900 16px Inter';ctx.fillText(title,18,26); ctx.lineWidth=2.5; [['Vapor','#ffad64'],['Stirling','#65e7ff']].forEach(([name,col],j)=>{ctx.beginPath(); for(let i=0;i<160;i++){const t=state.t-3+i/24; const old=state.t; state.t=t; const sm=steamModel(), st=stirlingModel(); state.t=old; const val=kind==='P'?(j?st.P/500000:sm.P/620000):(j?(st.V-state.stirling.Vmin)/(state.stirling.Vmax-state.stirling.Vmin):(sm.V/(state.steam.V*1.25))); const x=gx+i/159*gw,y=gy-clamp(val,.05,.95)*gh; i?ctx.lineTo(x,y):ctx.moveTo(x,y)} ctx.strokeStyle=col;ctx.stroke();ctx.fillStyle=col;ctx.fillText(name,gx+10,gy-gh+20+j*18)});}
+function drawPVSection(){const sm=steamModel(), st=stirlingModel(); const idxS=Math.floor((sm.theta%(Math.PI*2))/(Math.PI*2)*120), idxT=Math.floor((st.theta%(Math.PI*2))/(Math.PI*2)*120); drawGraph('#pvSteamCanvas','Ciclo P–V · Motor de vapor',pvSteamPoints(120),'closed',idxS); drawGraph('#pvStirlingCanvas','Ciclo P–V · Motor Stirling',pvStirlingPoints(120),'closed',idxT); drawTimeGraph('#timePressureCanvas','Presión vs tiempo','P'); drawTimeGraph('#timeVolumeCanvas','Volumen vs tiempo','V')}
+
+function drawEnergy(){
+  const c=$('#energyCanvas'); if(!c)return;
+  const {ctx,w,h}=resizeCanvas(c), sm=steamModel(), st=stirlingModel(); setupCanvas(ctx,w,h);
+  const activeIsStirling = state.active === 'stirling' || st.real > sm.eff;
+  const etaReal = activeIsStirling ? st.real : sm.eff;
+  const etaCarnot = st.carnot;
+  const QH = 1000;
+  const W = clamp(QH*etaReal,35,460);
+  const lossFrac = activeIsStirling ? (state.stirling.loss*0.42 + state.stirling.friction*0.30) : (state.steam.loss*0.48 + state.steam.friction*0.30);
+  const losses = clamp(QH*lossFrac,70,420);
+  const QL = Math.max(70,QH-W-losses);
+  const total = W + QL + losses;
+
+  ctx.save();
+  ctx.textAlign='left';
+
+  // Título del módulo. Se deja libre la esquina superior derecha para MathJax.
+  ctx.fillStyle='#eaffff';ctx.font='900 20px Inter';ctx.fillText('Balance energético dinámico',w*.045,h*.105);
+  ctx.fillStyle='#a9c2d0';ctx.font='13px Inter';ctx.fillText('Distribución instantánea de energía del motor activo.',w*.045,h*.155);
+
+  // Retícula física del diagrama: fuente → volumen de control → salidas energéticas.
+  const sourceX=w*.065, sourceY=h*.37, sourceW=w*.18, sourceH=h*.22;
+  const engineX=w*.39, engineY=h*.38, engineW=w*.20, engineH=h*.18;
+  const centerY=engineY+engineH*.52;
+  const outX=w*.78;
+  const yUseful=h*.36, yRejected=h*.52, yLoss=h*.68;
+
+  // Fuente caliente: más compacta y separada del motor.
+  ctx.fillStyle='rgba(255,122,54,.10)';ctx.strokeStyle='#ff9b4a';ctx.lineWidth=2.2;
+  ctx.beginPath();ctx.roundRect(sourceX,sourceY,sourceW,sourceH,20);ctx.fill();ctx.stroke();
+  ctx.fillStyle='#ffb073';ctx.font='900 13px Inter';ctx.fillText('FUENTE CALIENTE',sourceX+16,sourceY+34);
+  ctx.fillStyle='#fff';ctx.font='900 24px Inter';ctx.fillText('Qₕ = 1000 J',sourceX+16,sourceY+70);
+  ctx.fillStyle='#ffc79d';ctx.font='11px Inter';ctx.fillText('entrada térmica',sourceX+16,sourceY+96);
+
+  // Llama decorativa: ahora queda fuera del texto y de la tubería energética.
+  ctx.save();ctx.strokeStyle='#ff6336';ctx.lineWidth=3;ctx.shadowBlur=13;ctx.shadowColor='#ff6336';
+  const flameX=sourceX+sourceW+18, flameY=centerY+42;
+  for(let i=0;i<3;i++){ctx.beginPath();const fx=flameX+i*8;ctx.moveTo(fx,flameY+28);ctx.bezierCurveTo(fx-11,flameY+10,fx+11,flameY+2,fx,flameY-18);ctx.stroke();}
+  ctx.restore();
+
+  // Motor central limpio: solo el nombre, sin textos secundarios sobrepuestos.
+  ctx.fillStyle='rgba(9,27,39,.97)';ctx.strokeStyle='#66e5ff';ctx.lineWidth=3;
+  ctx.beginPath();ctx.roundRect(engineX,engineY,engineW,engineH,24);ctx.fill();ctx.stroke();
+  ctx.fillStyle='rgba(98,227,255,.10)';ctx.beginPath();ctx.roundRect(engineX+9,engineY+9,engineW-18,engineH-18,18);ctx.fill();
+  ctx.textAlign='center';ctx.fillStyle='#ffffff';ctx.font='900 16px Inter';
+  ctx.fillText(activeIsStirling?'MOTOR STIRLING':'MOTOR DE VAPOR',engineX+engineW/2,engineY+engineH*.46);
+  ctx.fillStyle='#bcd6e5';ctx.font='800 10.5px Inter';
+  ctx.fillText('volumen de control',engineX+engineW/2,engineY+engineH*.68);
+
+  function sankey(x1,y1,x2,y2,color,label,value,width,side='right'){
+    ctx.save();
+    const grad=ctx.createLinearGradient(x1,y1,x2,y2);
+    grad.addColorStop(0,color+'80');grad.addColorStop(.55,color);grad.addColorStop(1,color+'df');
+    ctx.strokeStyle=grad;ctx.lineWidth=width;ctx.lineCap='butt';
+    ctx.beginPath();ctx.moveTo(x1,y1);ctx.bezierCurveTo(x1+(x2-x1)*.46,y1,x1+(x2-x1)*.58,y2,x2,y2);ctx.stroke();
+    ctx.strokeStyle='rgba(255,255,255,.23)';ctx.lineWidth=Math.max(1.2,width*.10);
+    ctx.beginPath();ctx.moveTo(x1,y1-width*.18);ctx.bezierCurveTo(x1+(x2-x1)*.46,y1-width*.18,x1+(x2-x1)*.58,y2-width*.18,x2,y2-width*.18);ctx.stroke();
+    ctx.textAlign=side==='right'?'left':'right';
+    const tx=side==='right'?x2+22:x2-22;
+    ctx.fillStyle=color;ctx.font='900 13px Inter';ctx.fillText(label,tx,y2-8);
+    ctx.fillStyle='#eaf8ff';ctx.font='800 12px Inter';ctx.fillText(Math.round(value)+' J',tx,y2+14);
+    ctx.restore();
+  }
+  function particleStream(x1,y1,x2,y2,color,count){
+    ctx.save();ctx.fillStyle=color;ctx.shadowBlur=12;ctx.shadowColor=color;
+    for(let i=0;i<count;i++){const p=((state.t*.35+i/count)%1);const cx=x1+(x2-x1)*p;const cy=y1+(y2-y1)*p+Math.sin(p*Math.PI)*7;ctx.beginPath();ctx.arc(cx,cy,2+1.3*Math.sin(p*Math.PI),0,Math.PI*2);ctx.fill();}
+    ctx.restore();
+  }
+
+  // Entrada térmica: ya no cruza textos ni choca con el motor.
+  const inputThickness=22;
+  sankey(sourceX+sourceW,centerY,engineX,centerY,'#ff9b4a','Qₕ',QH,inputThickness,'left');
+  particleStream(sourceX+sourceW+8,centerY,engineX-8,centerY,'#ffb073',16);
+
+  // Salidas con separación vertical amplia y etiquetas fuera de las ramas.
+  const startX=engineX+engineW;
+  sankey(startX,engineY+engineH*.28,outX,yUseful,'#8cffb7','Trabajo útil',W,9+26*(W/total));
+  sankey(startX,engineY+engineH*.52,outX,yRejected,'#41c8ff','Calor rechazado',QL,9+26*(QL/total));
+  sankey(startX,engineY+engineH*.76,outX,yLoss,'#ffd166','Pérdidas reales',losses,9+26*(losses/total));
+  particleStream(startX+10,engineY+engineH*.28,outX-8,yUseful,'#8cffb7',10);
+  particleStream(startX+10,engineY+engineH*.52,outX-8,yRejected,'#41c8ff',10);
+  particleStream(startX+10,engineY+engineH*.76,outX-8,yLoss,'#ffd166',9);
+
+  // Panel inferior: métricas arriba y barra abajo, sin superposición.
+  const panelX=w*.055, panelY=h*.765, panelW=w*.89, panelH=h*.195;
+  ctx.fillStyle='rgba(5,17,25,.78)';ctx.strokeStyle='#2e5b73';ctx.lineWidth=1.2;
+  ctx.beginPath();ctx.roundRect(panelX,panelY,panelW,panelH,18);ctx.fill();ctx.stroke();
+
+  const metrics=[['η real',(etaReal*100).toFixed(1)+' %','#8cffb7'],['η vapor',(sm.eff*100).toFixed(1)+' %','#ffad64'],['η Stirling',(st.real*100).toFixed(1)+' %','#65e7ff'],['η Carnot',(etaCarnot*100).toFixed(1)+' %','#c79bff']];
+  const mGap=12, mW=(panelW-36-mGap*3)/4, mH=38, mY=panelY+15;
+  metrics.forEach((mtr,i)=>{const x0=panelX+18+i*(mW+mGap);ctx.fillStyle='rgba(8,22,32,.90)';ctx.strokeStyle=mtr[2];ctx.lineWidth=1.2;ctx.beginPath();ctx.roundRect(x0,mY,mW,mH,12);ctx.fill();ctx.stroke();ctx.fillStyle=mtr[2];ctx.font='900 10px Inter';ctx.textAlign='left';ctx.fillText(mtr[0],x0+10,mY+15);ctx.fillStyle='#fff';ctx.font='900 16px Inter';ctx.fillText(mtr[1],x0+10,mY+32);});
+
+  ctx.fillStyle='#dff7ff';ctx.font='900 12px Inter';ctx.textAlign='left';ctx.fillText('Distribución porcentual de la energía de entrada',panelX+18,panelY+70);
+  const barX=panelX+18, barY=panelY+78, barW=panelW-36, barH=18;
+  let x=barX;
+  [[W,'#8cffb7','W útil'],[QL,'#41c8ff','Qₗ'],[losses,'#ffd166','Pérdidas']].forEach(([val,col,lab])=>{
+    const ww=barW*(val/total);ctx.fillStyle=col;ctx.globalAlpha=.90;ctx.fillRect(x,barY,ww,barH);ctx.globalAlpha=1;ctx.fillStyle='#061018';ctx.font='900 10px Inter';if(ww>76)ctx.fillText(lab+' '+Math.round(val/total*100)+'%',x+8,barY+13);x+=ww;
+  });
+  ctx.strokeStyle='#8bb5c9';ctx.strokeRect(barX,barY,barW,barH);
+
+  ctx.restore();
+}
+function updateBars(sm,st){const useful=(sm.eff+st.real)/2, losses=(state.steam.loss+state.stirling.loss)/2*.55, friction=(state.steam.friction+state.stirling.friction)/2*.35, rejected=clamp(1-useful-losses-friction,.05,.95); const rows=[['Trabajo',useful],['Q rechazado',rejected],['Pérd. térm.',losses],['Fricción',friction]]; $('#energyBars').innerHTML=rows.map(r=>`<div class=barRow><span>${r[0]}</span><div class=bar><i style="width:${Math.round(r[1]*100)}%"></i></div><b>${Math.round(r[1]*100)}%</b></div>`).join('')}
+function drawOverview(){const c=$('#overviewCanvas'); if(!c)return; const {ctx,w,h}=resizeCanvas(c); setupCanvas(ctx,w,h); const y=h*.52;ctx.textAlign='center';ctx.fillStyle='#eaffff';ctx.font='900 26px Inter';ctx.fillText('Calor → Presión → Movimiento → Trabajo',w/2,48); const nodes=[['Fuente caliente',w*.17,'#ff9b4a'],['Sistema térmico',w*.40,'#62e3ff'],['Mecanismo',w*.63,'#c79bff'],['Trabajo útil',w*.84,'#8cffb7']];nodes.forEach(([lab,x,col],i)=>{ctx.fillStyle='rgba(12,31,44,.92)';ctx.strokeStyle=col;ctx.lineWidth=3;ctx.beginPath();ctx.roundRect(x-70,y-44,140,88,22);ctx.fill();ctx.stroke();ctx.fillStyle=col;ctx.font='900 15px Inter';ctx.fillText(lab,x,y+5); if(i<nodes.length-1){ctx.strokeStyle='#bfefff';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x+78,y);ctx.lineTo(nodes[i+1][1]-78,y);ctx.stroke();ctx.fillStyle='#bfefff';ctx.beginPath();ctx.moveTo(nodes[i+1][1]-78,y);ctx.lineTo(nodes[i+1][1]-92,y-8);ctx.lineTo(nodes[i+1][1]-92,y+8);ctx.fill()}}); drawMiniPV(ctx,w*.33,h*.72,w*.34,h*.22,'ciclo activo',steamModel(),'steam')}
+function loop(ts){if(state.running)state.t+=0.016; updatePanels(); drawSteam(); drawStirling(); drawPVSection(); drawEnergy(); drawOverview(); requestAnimationFrame(loop)}
+$$('.tab').forEach(b=>b.addEventListener('click',()=>{$$('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');$$('.section').forEach(s=>s.classList.remove('active'));$('#'+b.dataset.section).classList.add('active');state.active=b.dataset.section;setTimeout(()=>window.dispatchEvent(new Event('resize')),50)}));
+$('#runBtn').onclick=()=>state.running=true; $('#pauseBtn').onclick=()=>state.running=false; $('#resetBtn').onclick=()=>{state.t=0;state.running=true}; $('#presentBtn').onclick=()=>document.body.classList.toggle('presentation'); window.addEventListener('resize',()=>{});
+buildControls(); window.addEventListener('load',()=>{if(window.MathJax?.typesetPromise)MathJax.typesetPromise(); requestAnimationFrame(loop)});
+</script>
+</body>
+</html>
